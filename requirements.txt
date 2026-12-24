@@ -1,0 +1,11 @@
+django
+djangorestframework
+psycopg2-binary
+python-dotenv
+django-cors-headers
+django-filter
+djangorestframework-simplejwt
+drf-spectacular
+pillow
+pytest
+pytest-django
