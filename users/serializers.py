@@ -7,6 +7,7 @@ from rest_framework import serializers
 
 User = get_user_model()
 
+
 class UserRegisterSerializer(serializers.ModelSerializer):
     password = serializers.CharField(write_only=True, validators=[validate_password])
 
@@ -24,21 +25,26 @@ class UserRegisterSerializer(serializers.ModelSerializer):
         user.save()
         return user
 
+
 class UserProfileSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = ("id", "email", "first_name", "last_name", "phone", "role")
         read_only_fields = ("id", "email", "role")
 
+
 class PasswordChangeSerializer(serializers.Serializer):
     current_password = serializers.CharField(write_only=True)
-    new_password = serializers.CharField(write_only=True, validators=[validate_password])
+    new_password = serializers.CharField(
+        write_only=True, validators=[validate_password]
+    )
 
     def validate_current_password(self, value):
         user = self.context["request"].user
         if not user.check_password(value):
             raise serializers.ValidationError("Неверный текущий пароль.")
         return value
+
 
 class PasswordResetSerializer(serializers.Serializer):
     email = serializers.EmailField()
@@ -54,10 +60,14 @@ class PasswordResetConfirmSerializer(serializers.Serializer):
             user_id = force_str(urlsafe_base64_decode(attrs["uid"]))
             user = User.objects.get(pk=user_id)
         except (TypeError, ValueError, OverflowError, User.DoesNotExist):
-            raise serializers.ValidationError({"uid": "Некорректный идентификатор пользователя."})
+            raise serializers.ValidationError(
+                {"uid": "Некорректный идентификатор пользователя."}
+            )
 
         if not default_token_generator.check_token(user, attrs["token"]):
-            raise serializers.ValidationError({"token": "Недействительный или просроченный токен."})
+            raise serializers.ValidationError(
+                {"token": "Недействительный или просроченный токен."}
+            )
 
         attrs["user"] = user
         return attrs

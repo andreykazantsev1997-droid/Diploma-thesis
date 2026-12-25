@@ -24,4 +24,3 @@ class IsOwnerOrAdmin(BasePermission):
         )
         is_owner = getattr(obj, "author", None) == user
         return is_admin or is_owner
-

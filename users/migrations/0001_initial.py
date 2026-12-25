@@ -6,7 +6,6 @@ from django.db import migrations, models
 import users
 
 
-
 class Migration(migrations.Migration):
     initial = True
 
@@ -116,8 +115,7 @@ class Migration(migrations.Migration):
                 "abstract": False,
             },
             managers=[
-                ('objects', users.models.UserManager()),
-            ]
-            ,
+                ("objects", users.models.UserManager()),
+            ],
         ),
     ]
