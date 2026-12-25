@@ -3,6 +3,7 @@ from django.urls import reverse
 from rest_framework import status
 from rest_framework.test import APITestCase
 from .models import Ad
+
 # Create your tests here.
 User = get_user_model()
 
@@ -48,7 +49,9 @@ class AdsApiTestCase(APITestCase):
 
     def test_pagination_page_size_4(self):
         for i in range(6):
-            Ad.objects.create(title=f"Товар {i}", price=100 * (i + 1), author=self.owner)
+            Ad.objects.create(
+                title=f"Товар {i}", price=100 * (i + 1), author=self.owner
+            )
 
         res = self.client.get(self.list_url)
         self.assertEqual(res.status_code, status.HTTP_200_OK)

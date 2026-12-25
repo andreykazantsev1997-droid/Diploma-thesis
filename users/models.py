@@ -1,7 +1,9 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
 from django.contrib.auth.models import BaseUserManager
+
 # Create your models here.
+
 
 class UserRoles(models.TextChoices):
     USER = "user", "Пользователь"

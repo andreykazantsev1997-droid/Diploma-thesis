@@ -32,5 +32,7 @@ class ReviewListCreateAPIView(BaseReviewView, generics.ListCreateAPIView):
         serializer.save(author=self.request.user, ad=ad)
 
 
-class ReviewRetrieveUpdateDestroyAPIView(BaseReviewView, generics.RetrieveUpdateDestroyAPIView):
+class ReviewRetrieveUpdateDestroyAPIView(
+    BaseReviewView, generics.RetrieveUpdateDestroyAPIView
+):
     pass

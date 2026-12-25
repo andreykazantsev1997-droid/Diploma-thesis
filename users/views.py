@@ -14,8 +14,11 @@ from drf_spectacular.utils import extend_schema
 from .serializers import (
     PasswordChangeSerializer,
     UserProfileSerializer,
-    UserRegisterSerializer, PasswordResetSerializer, PasswordResetConfirmSerializer,
+    UserRegisterSerializer,
+    PasswordResetSerializer,
+    PasswordResetConfirmSerializer,
 )
+
 
 class UserCreateView(generics.CreateAPIView):
     serializer_class = UserRegisterSerializer
@@ -34,12 +37,17 @@ class UserPasswordChangeView(APIView):
     permission_classes = [permissions.IsAuthenticated]
 
     def post(self, request):
-        serializer = PasswordChangeSerializer(data=request.data, context={"request": request})
+        serializer = PasswordChangeSerializer(
+            data=request.data, context={"request": request}
+        )
         serializer.is_valid(raise_exception=True)
 
         request.user.set_password(serializer.validated_data["new_password"])
         request.user.save()
-        return Response({"detail": "Пароль успешно обновлён."}, status=status.HTTP_200_OK)
+        return Response(
+            {"detail": "Пароль успешно обновлён."}, status=status.HTTP_200_OK
+        )
+
 
 class PasswordResetView(APIView):
     permission_classes = [permissions.AllowAny]
@@ -54,15 +62,13 @@ class PasswordResetView(APIView):
         if user:
             uid = urlsafe_base64_encode(force_bytes(user.pk))
             token = default_token_generator.make_token(user)
-            message = (
-                f"Код сброса пароля:\n"
-                f"uid: {uid}\n"
-                f"token: {token}"
-            )
+            message = f"Код сброса пароля:\n" f"uid: {uid}\n" f"token: {token}"
             send_mail(
                 subject="Восстановление пароля",
                 message=message,
-                from_email=getattr(settings, "DEFAULT_FROM_EMAIL", "noreply@example.com"),
+                from_email=getattr(
+                    settings, "DEFAULT_FROM_EMAIL", "noreply@example.com"
+                ),
                 recipient_list=[user.email],
                 fail_silently=False,
             )
